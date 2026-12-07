@@ -54,7 +54,7 @@ Phone (APK):    UI (Flutter) ─► search (offline) / map picking ─► planne
   fails on non-ASCII paths).
 - Git 2.56.1. GitHub remote: `https://github.com/AloulouAhmed/Wasalni.git` (private).
 - Flutter 3.50.2 / Dart 3.14.2 at `C:\dev\flutter` (git clone, stable channel), `C:\dev\flutter\bin` on user PATH.
-- Android Studio: not installed yet (see PROGRESS).
+- Android Studio + SDK at `%LOCALAPPDATA%\Android\Sdk` (platform 37, build-tools 36, cmdline-tools). Emulator id `Medium_Phone_API_37.0`. Flutter desktop/web targets disabled (`flutter config`), Android only.
 
 ## Commands
 

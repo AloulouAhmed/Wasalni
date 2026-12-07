@@ -15,7 +15,7 @@ Mettre à jour ce fichier à la fin de chaque séance de travail.
 - [x] Dossier du projet `C:\wasalni`, premiers documents
 - [x] Premier envoi (push) vers GitHub
 - [x] Flutter SDK 3.50.2 (Dart 3.14.2) dans `C:\dev\flutter` (clone Git, branche stable), ajouté au PATH utilisateur
-- [ ] Android Studio, SDK Android, émulateur
+- [x] Android Studio, SDK Android (plateforme 37, build-tools 36), command-line tools, licences acceptées ; émulateur `Medium_Phone_API_37.0` (accélération WHPX OK)
 - [ ] `flutter doctor` sans erreur
 
 ## Phase 2 — Création du projet et des données ⏳
