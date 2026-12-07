@@ -38,7 +38,8 @@ affichage des résultats fonctionnent hors ligne (la carte reste alors grise).
 
 ## Les écrans
 
-1. **Itinéraire** (`planner_screen.dart`) : carte, champs Départ / Arrivée, inversion, heure
+1. **Itinéraire** (`planner_screen.dart`) : carte plein écran ; carte flottante du haut (Départ /
+   Arrivée, inversion, trajets récents) ; carte flottante du bas : heure
    (« Maintenant » ou heure choisie), profil, bouton Rechercher.
 2. **Recherche de lieu** (`place_search_screen.dart`) : saisie libre (fautes tolérées),
    « Ma position » (GPS), « Choisir sur la carte ».
@@ -48,9 +49,10 @@ affichage des résultats fonctionnent hors ligne (la carte reste alors grise).
 4. **Résultats** (`results_screen.dart`) : jusqu'à 5 options classées selon le profil, avec durée
    ≈, détail marche / attente estimée / trajet, correspondances, fiabilité, avertissements.
    Étoile = ajouter aux favoris.
-5. **Détail** (`journey_screen.dart`) : carte (couleur par mode, marche en pointillés) et étapes ;
+5. **Détail** (`journey_screen.dart`) : carte plein écran (couleur par mode, marche en pointillés)
+   et feuille glissante avec la frise des étapes ;
    pour chaque ligne : provenance du tracé, source de la fréquence, source du temps de trajet,
-   avertissements.
+   avertissements (section dépliable « Sources et fiabilité »).
 6. **Mes trajets** (`saved_screen.dart`) : favoris et 10 dernières recherches. Seuls les deux lieux
    sont enregistrés ; l'itinéraire est recalculé à l'ouverture.
 7. **À propos des données** (`about_screen.dart`) : sources, tableau de tous les paramètres,
@@ -74,4 +76,4 @@ affichage des résultats fonctionnent hors ligne (la carte reste alors grise).
 
 ## Choix techniques notables
 
-Voir `docs/DECISIONS.md` (D1 à D15).
+Voir `docs/DECISIONS.md` (D1 à D17). Design de l’interface : `docs/DESIGN.md`.

@@ -10,7 +10,7 @@ Projet universitaire — SUP'COM, INDP2 A, 2026-2027.
 
 ## État du projet
 
-✅ **Version 1.0.0 fonctionnelle** — APK de publication testé sur un Samsung Galaxy A23.
+✅ **Version 1.1.0** (interface modernisée) — APK de publication testé sur un Samsung Galaxy A23.
 Voir [`docs/PROGRESS.md`](docs/PROGRESS.md) pour l'avancement détaillé.
 
 ### Fonctionnalités
@@ -46,6 +46,7 @@ Voir [`docs/PROGRESS.md`](docs/PROGRESS.md) pour l'avancement détaillé.
 | [`docs/PROGRESS.md`](docs/PROGRESS.md) | Ce qui est fait, en cours, à faire |
 | [`data/SOURCES.md`](data/SOURCES.md) | Sources de données : URL, date, licence, problèmes connus |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Architecture, dossiers du code, écrans, planificateur |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | Design de l’interface : problèmes de la v1.0, direction, système de design |
 | [`docs/BUILD.md`](docs/BUILD.md) | Commandes : tests, lancement, APK, signature, données |
 | [`docs/TESTS.md`](docs/TESTS.md) | Tests automatiques et liste de tests manuels |
 | [`docs/INSTALLATION_APK.md`](docs/INSTALLATION_APK.md) | Installer l’APK sur un téléphone |

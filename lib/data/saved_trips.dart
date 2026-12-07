@@ -19,11 +19,11 @@ class SavedTrip {
   Map<String, dynamic> toJson() => {'o': origin.toJson(), 'd': destination.toJson()};
 
   static Place _place(Map<String, dynamic> j) => Place(
-        name: j['n'] as String,
-        type: PlaceType.parse(j['t'] as String),
-        subtitle: j['sub'] as String? ?? '',
-        point: GeoPoint((j['la'] as num).toDouble(), (j['lo'] as num).toDouble()),
-      );
+    name: j['n'] as String,
+    type: PlaceType.parse(j['t'] as String),
+    subtitle: j['sub'] as String? ?? '',
+    point: GeoPoint((j['la'] as num).toDouble(), (j['lo'] as num).toDouble()),
+  );
 
   factory SavedTrip.fromJson(Map<String, dynamic> j) =>
       SavedTrip(_place(j['o'] as Map<String, dynamic>), _place(j['d'] as Map<String, dynamic>));

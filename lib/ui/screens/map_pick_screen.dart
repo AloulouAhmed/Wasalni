@@ -1,6 +1,7 @@
 // Pick any point on the map: the user moves the map under a fixed pin, sees
 // how many stops are within walking distance, then confirms.
 
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,6 +24,7 @@ class MapPickScreen extends StatefulWidget {
 
 class _MapPickScreenState extends State<MapPickScreen> {
   late GeoPoint _center = widget.initial ?? toGeoPoint(tunisCenter);
+  bool _moving = false;
 
   @override
   Widget build(BuildContext context) {
@@ -31,91 +33,178 @@ class _MapPickScreenState extends State<MapPickScreen> {
     final nearestPlace = inside ? widget.data.search.nearest(_center, maxMeters: 800) : null;
     final color = widget.isOrigin ? AppColors.origin : AppColors.alert;
 
-    String status;
-    var ok = inside;
+    // Status of the chosen point: ok / no stop nearby / outside the area.
+    final IconData statusIcon;
+    final Color statusColor;
+    final String statusTitle;
+    final String statusText;
     if (!inside) {
-      status = 'Ce point est hors du Grand Tunis : Wasalni ne couvre que le Grand Tunis.';
+      statusIcon = Icons.block_rounded;
+      statusColor = AppColors.alert;
+      statusTitle = 'Hors du Grand Tunis';
+      statusText = 'Wasalni ne couvre que le Grand Tunis. Déplacez l’épingle.';
     } else if (nearby.isEmpty) {
       final n = widget.data.planner.stopGrid.nearest(_center, maxMeters: 20000);
-      final name = n == null ? '' : ' (le plus proche : ${widget.data.network.stops[n.index].name}, '
-          '${formatMeters(n.distanceMeters)})';
-      status = 'Aucun arrêt connu à moins de 1,5 km$name. Aucun itinéraire en transport ne pourra être proposé.';
+      statusIcon = Icons.warning_amber_rounded;
+      statusColor = AppColors.warning;
+      statusTitle = nearestPlace == null ? 'Aucun arrêt proche' : 'Près de ${nearestPlace.name}';
+      statusText =
+          'Aucun arrêt connu à moins de 1,5 km'
+          '${n == null ? '' : ' (le plus proche : ${widget.data.network.stops[n.index].name}, ${formatMeters(n.distanceMeters)})'}'
+          '. Aucun itinéraire en transport ne pourra être proposé.';
     } else {
       final first = nearby.first;
-      status = '${nearby.length} arrêt(s) à moins de 1,5 km. Le plus proche : '
-          '${widget.data.network.stops[first.index].name} (${formatMeters(first.distanceMeters)} à vol d’oiseau).';
+      statusIcon = Icons.check_circle_rounded;
+      statusColor = AppColors.turquoise;
+      statusTitle = nearestPlace == null ? 'Point sur la carte' : 'Près de ${nearestPlace.name}';
+      statusText =
+          '${nearby.length} arrêt${nearby.length > 1 ? 's' : ''} à moins de 1,5 km · le plus proche : '
+          '${widget.data.network.stops[first.index].name} (${formatMeters(first.distanceMeters)} à vol d’oiseau)';
     }
-    if (!inside) ok = false;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.isOrigin ? 'Choisir le départ' : 'Choisir l’arrivée')),
-      body: Column(
-        children: [
-          Expanded(
-            child: Stack(
-              children: [
-                FlutterMap(
-                  options: MapOptions(
-                    initialCenter: toLatLng(_center),
-                    initialZoom: widget.initial == null ? 12.5 : 15,
-                    minZoom: 9,
-                    interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
-                    onPositionChanged: (camera, hasGesture) => setState(() => _center = toGeoPoint(camera.center)),
-                  ),
-                  children: [
-                    osmTiles(),
-                    MarkerLayer(markers: [
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: lightStatusBar,
+      child: Scaffold(
+        body: Stack(
+          children: [
+            Positioned.fill(
+              child: FlutterMap(
+                options: MapOptions(
+                  initialCenter: toLatLng(_center),
+                  initialZoom: widget.initial == null ? 12.5 : 15,
+                  minZoom: 9,
+                  interactionOptions: mapInteraction,
+                  onPositionChanged: (camera, hasGesture) => setState(() {
+                    _center = toGeoPoint(camera.center);
+                    _moving = hasGesture;
+                  }),
+                  onMapEvent: (e) {
+                    if (e is MapEventMoveEnd || e is MapEventFlingAnimationEnd) setState(() => _moving = false);
+                  },
+                ),
+                children: [
+                  osmTiles(),
+                  MarkerLayer(
+                    markers: [
                       for (final s in nearby.take(30))
-                        stopMarker(widget.data.network.stops[s.index].point, AppColors.nightBlue, size: 10),
-                    ]),
-                    const OsmAttribution(),
+                        stopMarker(widget.data.network.stops[s.index].point, AppColors.nightBlue, size: 11),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            // Fixed pin: its tip is exactly the centre of the map.
+            IgnorePointer(
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedSlide(
+                      duration: const Duration(milliseconds: 150),
+                      offset: Offset(0, _moving ? -0.12 : 0),
+                      child: Icon(
+                        Icons.location_on_rounded,
+                        size: 52,
+                        color: color,
+                        shadows: const [Shadow(blurRadius: 8, color: Color(0x550C2440))],
+                      ),
+                    ),
+                    const SizedBox(height: 52 - 6), // keeps the tip on the centre
                   ],
                 ),
-                // Fixed pin in the centre: the tip of the pin is the chosen point.
-                IgnorePointer(
-                  child: Center(
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 44),
-                      child: Icon(Icons.location_on, size: 48, color: color),
+              ),
+            ),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(Space.m),
+                child: Row(
+                  children: [
+                    MapCircleButton(
+                      icon: Icons.arrow_back_rounded,
+                      tooltip: 'Retour',
+                      onPressed: () => Navigator.pop(context),
                     ),
+                    const SizedBox(width: Space.s),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(99),
+                        boxShadow: floatingShadow,
+                      ),
+                      child: Text(
+                        widget.isOrigin ? 'Choisir le départ' : 'Choisir l’arrivée',
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(Space.m),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const OsmAttribution(),
+                      FloatingPanel(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                TintedIcon(statusIcon, color: statusColor, size: 40),
+                                const SizedBox(width: Space.m),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(statusTitle, style: Theme.of(context).textTheme.titleMedium),
+                                      const SizedBox(height: 2),
+                                      Text(statusText, style: Theme.of(context).textTheme.bodySmall),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: Space.s),
+                            Text(
+                              'Déplacez la carte pour placer l’épingle.',
+                              style: Theme.of(context).textTheme.bodySmall!.copyWith(color: AppColors.inkFaint),
+                            ),
+                            const SizedBox(height: Space.m),
+                            FilledButton.icon(
+                              icon: const Icon(Icons.check_rounded),
+                              label: Text(widget.isOrigin ? 'Valider ce départ' : 'Valider cette arrivée'),
+                              onPressed: !inside
+                                  ? null
+                                  : () => Navigator.pop(
+                                      context,
+                                      Place(
+                                        name: nearestPlace == null
+                                            ? 'Point sur la carte'
+                                            : 'Près de ${nearestPlace.name}',
+                                        type: PlaceType.custom,
+                                        subtitle: 'Point choisi sur la carte',
+                                        point: _center,
+                                      ),
+                                    ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
-          Container(
-            color: Colors.white,
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text('Déplacez la carte pour placer l’épingle.',
-                    style: Theme.of(context).textTheme.bodySmall),
-                const SizedBox(height: 6),
-                if (nearestPlace != null) Text('Près de : ${nearestPlace.name}',
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
-                const SizedBox(height: 4),
-                Text(status, style: TextStyle(color: (inside && nearby.isNotEmpty) ? AppColors.ink : AppColors.alert)),
-                const SizedBox(height: 12),
-                FilledButton.icon(
-                  icon: const Icon(Icons.check),
-                  label: Text(widget.isOrigin ? 'Valider ce départ' : 'Valider cette arrivée'),
-                  onPressed: !ok
-                      ? null
-                      : () => Navigator.pop(
-                            context,
-                            Place(
-                              name: nearestPlace == null ? 'Point sur la carte' : 'Près de ${nearestPlace.name}',
-                              type: PlaceType.custom,
-                              subtitle: 'Point choisi sur la carte',
-                              point: _center,
-                            ),
-                          ),
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

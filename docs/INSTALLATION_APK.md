@@ -1,6 +1,6 @@
 # Installer Wasalni sur un téléphone Android
 
-Guide pour toute personne qui reçoit le fichier `Wasalni-1.0.0.apk` (par exemple l'enseignante).
+Guide pour toute personne qui reçoit le fichier `Wasalni-1.1.0.apk` (par exemple l'enseignante).
 Aucun compte, aucun ordinateur et aucun abonnement ne sont nécessaires.
 
 ## Conditions
@@ -11,7 +11,7 @@ Aucun compte, aucun ordinateur et aucun abonnement ne sont nécessaires.
 
 ## Étapes
 
-1. Copier `Wasalni-1.0.0.apk` sur le téléphone (lien Drive, e-mail, câble USB, Bluetooth…).
+1. Copier `Wasalni-1.1.0.apk` sur le téléphone (lien Drive, e-mail, câble USB, Bluetooth…).
 2. Ouvrir le fichier depuis l'application **Fichiers** / **Mes fichiers** ou depuis la
    notification de téléchargement.
 3. Si Android affiche « Pour votre sécurité, l'installation d'applications inconnues est

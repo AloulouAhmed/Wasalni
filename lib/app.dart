@@ -1,5 +1,6 @@
 // Root widget: loads the bundled data, then shows the three tabs.
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/app_data.dart';
@@ -13,16 +14,11 @@ class WasalniApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Wasalni',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
-      home: const _Loader(),
-    );
+    return MaterialApp(title: 'Wasalni', debugShowCheckedModeBanner: false, theme: buildTheme(), home: const _Loader());
   }
 }
 
-/// Shows a splash while assets/network.json and places.json are loaded.
+/// Shows a branded splash while assets/network.json and places.json load.
 class _Loader extends StatefulWidget {
   const _Loader();
 
@@ -40,27 +36,80 @@ class _LoaderState extends State<_Loader> {
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Scaffold(
-            body: Center(child: Text('Erreur de chargement des données :\n${snapshot.error}')),
-          );
-        }
-        if (!snapshot.hasData) {
-          return const Scaffold(
-            backgroundColor: AppColors.nightBlue,
             body: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('Wasalni',
-                      style: TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.bold)),
-                  SizedBox(height: 16),
-                  CircularProgressIndicator(color: AppColors.turquoise),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.all(Space.xxl),
+                child: Text('Erreur de chargement des données :\n${snapshot.error}', textAlign: TextAlign.center),
               ),
             ),
           );
         }
+        if (!snapshot.hasData) return const _Splash();
         return HomeShell(data: snapshot.data!);
       },
+    );
+  }
+}
+
+class _Splash extends StatelessWidget {
+  const _Splash();
+
+  @override
+  Widget build(BuildContext context) {
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      child: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [AppColors.nightBlueDark, AppColors.nightBlue, Color(0xFF1B6A80)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 84,
+                height: 84,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: const Icon(Icons.near_me_rounded, color: Colors.white, size: 44),
+              ),
+              const SizedBox(height: Space.xl),
+              const Text(
+                'Wasalni',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 34,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.8,
+                  decoration: TextDecoration.none,
+                ),
+              ),
+              const SizedBox(height: Space.xs),
+              Text(
+                'Transport public · Grand Tunis',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.75),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  decoration: TextDecoration.none,
+                ),
+              ),
+              const SizedBox(height: 40),
+              const SizedBox(
+                width: 28,
+                height: 28,
+                child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -95,14 +144,31 @@ class _HomeShellState extends State<HomeShell> {
           AboutScreen(data: widget.data),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.directions), label: 'Itinéraire'),
-          NavigationDestination(icon: Icon(Icons.star_outline), label: 'Mes trajets'),
-          NavigationDestination(icon: Icon(Icons.info_outline), label: 'À propos'),
-        ],
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: AppColors.outline)),
+        ),
+        child: NavigationBar(
+          selectedIndex: _tab,
+          onDestinationSelected: (i) => setState(() => _tab = i),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.explore_outlined),
+              selectedIcon: Icon(Icons.explore_rounded),
+              label: 'Itinéraire',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.bookmark_border_rounded),
+              selectedIcon: Icon(Icons.bookmark_rounded),
+              label: 'Mes trajets',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.info_outline_rounded),
+              selectedIcon: Icon(Icons.info_rounded),
+              label: 'À propos',
+            ),
+          ],
+        ),
       ),
     );
   }

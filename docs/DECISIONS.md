@@ -129,3 +129,16 @@ s'installer sur tout téléphone Android 7+.
 Le calcul d'un itinéraire prend ≈ 30-100 ms sur PC et reste court sur téléphone : il est lancé
 juste après l'affichage de l'indicateur de chargement, sans isolat séparé (code plus simple).
 À revoir si le réseau grossit beaucoup.
+
+## D16 — Refonte de l'interface, version 1.1 (2026-12-07)
+
+Demande du développeur : interface jugée datée. Nouvelle direction « carte d'abord, cartes
+flottantes, frise du trajet », système de design centralisé dans `lib/ui/style.dart` et
+`lib/ui/widgets/common.dart`. Détails et justification : `docs/DESIGN.md`. Aucun changement du
+calcul d'itinéraire ni des données ; aucune nouvelle dépendance.
+
+## D17 — Orientation portrait uniquement (2026-12-07)
+
+La mise en page « carte + cartes flottantes » est conçue pour un téléphone tenu verticalement ;
+en paysage, les deux cartes se chevauchaient. Comme la plupart des applications de transport,
+Wasalni est verrouillée en portrait (`lib/main.dart`).

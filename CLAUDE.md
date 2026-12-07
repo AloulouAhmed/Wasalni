@@ -79,5 +79,6 @@ Details in `docs/BUILD.md`. In Git Bash first: `export PATH="$PATH:/c/dev/flutte
 
 ## Status (2026-12-07)
 
-Version 1.0.0 complete: all screens implemented, release APK verified on the Samsung A23.
+Version 1.1.0: UI redesign (map-first, design system in `lib/ui/style.dart` + `lib/ui/widgets/common.dart`,
+see `docs/DESIGN.md`), portrait only. Release APK verified on the Samsung A23.
 Code map and screens: `docs/ARCHITECTURE.md`. Remaining items: `docs/PROGRESS.md`.

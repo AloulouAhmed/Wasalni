@@ -32,6 +32,14 @@ Mettre à jour ce fichier à la fin de chaque séance de travail.
 - [x] Écrans : itinéraire, recherche, résultats, détail + carte, Mes trajets, À propos des données
 - [x] GPS « Ma position »
 
+## Version 1.1 — Refonte de l’interface ✅ (2026-12-07)
+
+- [x] Système de design (couleurs, typographie, espacements, composants) — `docs/DESIGN.md`
+- [x] Accueil « carte d’abord » avec cartes flottantes, sélecteur de profil, trajets récents
+- [x] Recherche, choix sur la carte, résultats (barre proportionnelle), détail (feuille glissante + frise)
+- [x] Mes trajets, À propos, écran de lancement, icône de l’application
+- [x] Vérifié sur le Samsung A23 (APK de publication)
+
 ## Phase 4-5 — Tests et APK ✅ (2026-12-07)
 
 - [x] 21 tests automatiques, `flutter analyze` sans remarque
@@ -43,7 +51,6 @@ Mettre à jour ce fichier à la fin de chaque séance de travail.
 
 - [ ] Essais complets par le développeur sur son téléphone (liste dans `docs/TESTS.md`)
 - [ ] Transmettre l'APK à l'enseignante (`docs/INSTALLATION_APK.md`)
-- [ ] Icône d'application personnalisée (actuellement l'icône Flutter par défaut)
 - [ ] Phase 6 : support de présentation (architecture : `docs/ARCHITECTURE.md`)
 - [ ] Pistes non prévues dans le MVP : tracés suivant les rues, données de bus plus récentes si
       Transtu en publie, ligne D si des données fiables apparaissent

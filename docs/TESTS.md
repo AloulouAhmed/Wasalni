@@ -35,3 +35,10 @@ APK de publication installé seul (sans le PC) :
 6. **Favoris** : étoile sur les résultats → onglet « Mes trajets » → toucher le trajet.
 7. **Sans Internet** (mode avion) : la recherche et les résultats fonctionnent, la carte est grise.
 8. **À propos** : tous les paramètres sont listés avec « Sourcé » / « Hypothèse ».
+
+## Vérifications de la version 1.1 (refonte, 2026-12-07)
+
+APK de publication 1.1.0 sur le Samsung A23 : accueil (carte plein écran, cartes flottantes,
+trajets récents, cadrage A/B entre les deux cartes), recherche (fautes tolérées), choix sur la
+carte, résultats (barre proportionnelle, pastilles), détail (feuille glissante, frise,
+« Sources et fiabilité »), Mes trajets (favori ajouté puis affiché), À propos. 21 tests réussis.
