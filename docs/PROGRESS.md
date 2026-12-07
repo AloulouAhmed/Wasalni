@@ -13,8 +13,8 @@ Mettre à jour ce fichier à la fin de chaque séance de travail.
 - [x] Git installé (2.56.1) et identité configurée
 - [x] Compte GitHub et dépôt privé `AloulouAhmed/Wasalni`
 - [x] Dossier du projet `C:\wasalni`, premiers documents
-- [ ] Premier envoi (push) vers GitHub
-- [ ] Flutter SDK
+- [x] Premier envoi (push) vers GitHub
+- [x] Flutter SDK 3.50.2 (Dart 3.14.2) dans `C:\dev\flutter` (clone Git, branche stable), ajouté au PATH utilisateur
 - [ ] Android Studio, SDK Android, émulateur
 - [ ] `flutter doctor` sans erreur
 
