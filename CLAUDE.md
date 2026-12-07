@@ -11,11 +11,18 @@ métro léger 1-6, TGM, SNCFT suburban lines A and E). University project (SUP'C
 
 ## How to work with the developer
 
-- The developer is a **beginner**. Work in small steps: explain what and why, give exact commands
-  and where to run them, describe expected output and what to do on error, then **wait for
-  confirmation** before the next important step. Teach concepts when they become relevant.
-- Explain important operations before running them; never run destructive commands without
-  explaining consequences and getting approval.
+- **Autonomous mode (since 2026-12-07, developer's request):** Claude does the work itself —
+  writes code, runs commands, installs dependencies, builds, tests, fixes errors, commits and
+  pushes. Do NOT ask the developer to run commands you can run. Report concisely at meaningful
+  milestones.
+- Ask the developer only for: product decisions, irreversible choices, account/permission
+  actions, genuinely blocking problems. Minor technical choices: pick a sensible default,
+  record it in `docs/DECISIONS.md`, continue.
+- When a meaningful version is ready, give simple test instructions for the developer's phone
+  (Samsung Galaxy A23, SM-A235F, Android 14, USB debugging enabled).
+- The developer is a beginner and must later present the project: keep code readable and
+  commented, and keep docs explaining the architecture. Never claim something works without
+  verifying it. Never run destructive commands without explaining and getting approval.
 - UI text is **French**. Code identifiers and code comments in English; docs in French.
 - Update `docs/PROGRESS.md` (and `docs/DECISIONS.md` for any new decision) and commit after each
   working step.
