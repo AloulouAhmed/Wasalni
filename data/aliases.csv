@@ -1,0 +1,20 @@
+alias;nom canonique
+# Variantes d'écriture et noms usuels ajoutés à la main pour la recherche.
+# Règle : un alias ne crée JAMAIS de nouveau lieu ; il rend un lieu existant
+# trouvable sous un autre nom. Un alias dont le lieu canonique est introuvable
+# est ignoré et signalé dans data/BUILD_REPORT.md.
+Gare de Tunis;Tunis Ville
+Gare Barcelone;Tunis Ville
+Gare SNCFT;Tunis Ville
+Gare centrale;Tunis Ville
+Gare TGM;Tunis Marine
+Aéroport Tunis-Carthage;Aéroport international de Tunis–Carthage
+Aéroport de Tunis;Aéroport international de Tunis–Carthage
+En Nasr;Ennasr 1
+En Nasr;Ennasr 2
+Cité Ennasr;Ennasr 1
+Cité Ennasr;Ennasr 2
+Place Barcelone;Place de Barcelone
+Place République;Place de la République
+Passage;Place de la République
+Manouba;La Manouba

@@ -1,0 +1,118 @@
+# Rapport de construction des données
+
+Généré par `dart run tool/build_network.dart` le 2026-12-07T10:19.
+
+## Lignes
+- TGM (Tunis Marine → La Marsa Plage) : 18 arrêts (OSM relation 1355997).
+- Métro M1 (Ben Arous → Place de Barcelone) : 11 arrêts (OSM relation 1365361).
+- Métro M2 (Ariana → Place de la République) : 12 arrêts (OSM relation 1366793).
+- Métro M3 (Ibn Khaldoun → Place de Barcelone) : 12 arrêts (OSM relation 1368272).
+- Métro M4 (Kheireddine → Tunis Marine) : 21 arrêts (OSM relation 1368401).
+- Métro M5 (Place de Barcelone → Intilaka) : 15 arrêts (OSM relation 1368402).
+- Métro M6 (El Mourouj 4 → Tunis Marine) : 18 arrêts (OSM relation 1368621).
+- TGM (La Marsa Plage → Tunis Marine) : 18 arrêts (OSM relation 1420736).
+- Métro M4 (Tunis Marine → Kheireddine) : 22 arrêts (OSM relation 8501148).
+- Métro M5 (Intilaka → Place de Barcelone) : 15 arrêts (OSM relation 8510679).
+- Métro M3 (Place de Barcelone → Ibn Khaldoun) : 12 arrêts (OSM relation 8510787).
+- Métro M1 (Place de Barcelone → Ben Arous) : 11 arrêts (OSM relation 9525004).
+- Métro M2 (Place de la République → Ariana) : 12 arrêts (OSM relation 9530552).
+- Métro M6 (Tunis Marine → El Mourouj 4) : 18 arrêts (OSM relation 9530553).
+- RFR ligne E (Bougatfa-Sidi Hassine → Tunis) : 7 arrêts (OSM relation 15654114).
+- RFR ligne E (Tunis → Bougatfa-Sidi Hassine) : 7 arrêts (OSM relation 15654115).
+- RFR ligne D (OSM 16694211) : non importée — aucun arrêt dans OSM et exclue du calcul (W5).
+- RFR ligne D (OSM 16694212) : non importée — aucun arrêt dans OSM et exclue du calcul (W5).
+- Banlieue Sud (Tunis Ville → Erriadh) : 18 gares, 33 trains du motif le plus fréquent (GTFS SNCFT).
+- Banlieue Sud (Erriadh → Tunis Ville) : 18 gares, 29 trains du motif le plus fréquent (GTFS SNCFT).
+- Bus (S1) : 180 sens de ligne importés (121 numéros de ligne).
+  - 9 arrêts aux coordonnées incohérentes retirés, 14 arrêts hors Grand Tunis retirés, 29 sens de ligne marqués « à vérifier ».
+
+## Lieux pour la recherche
+- Lieux OSM (S8) : 589 ajoutés, 51 ignorés (nom uniquement en arabe), 0 hors zone.
+- Alias (data/aliases.csv) : 15 appliqués.
+
+## Résultat
+- `assets/network.json` : 961 arrêts, 198 sens de ligne (112 Ko).
+- `assets/places.json` : 1536 lieux (200 Ko).
+
+## Avertissements par ligne (affichés dans l’application)
+- **Bus 23 : Rabattement Slimen Kahia → Cite el Intilaka**
+  - Segment de 3.1 km sans arrêt entre « Marché Mornagiaa » et « Guitouni » (à vérifier)
+- **Bus 23 : Cite el Intilaka → Rabattement Slimen Kahia**
+  - Segment de 3.1 km sans arrêt entre « Guitouni » et « Marché Mornagiaa » (à vérifier)
+- **Bus 23E : Rabattement Slimen Kahia → Epicier Jilani**
+  - Arrêt « Entree Griaat » ignoré (coordonnées hors du Grand Tunis)
+  - Arrêt « Griaat » ignoré (coordonnées hors du Grand Tunis)
+- **Bus 23E : Epicier Jilani → Rabattement Slimen Kahia**
+  - Arrêt « Griaat » ignoré (coordonnées hors du Grand Tunis)
+  - Arrêt « Entree Griaat » ignoré (coordonnées hors du Grand Tunis)
+- **Bus 23H : Rabattement Slimen Kahia → Epicier Jilani**
+  - Arrêt « Entree Griaat » ignoré (coordonnées hors du Grand Tunis)
+  - Arrêt « Griaat » ignoré (coordonnées hors du Grand Tunis)
+  - Arrêt « Route Sidi Medien » ignoré (coordonnées hors du Grand Tunis)
+  - Arrêt « Sidi Medien » ignoré (coordonnées hors du Grand Tunis)
+- **Bus 23H : Epicier Jilani → Rabattement Slimen Kahia**
+  - Arrêt « Sidi Medien » ignoré (coordonnées hors du Grand Tunis)
+  - Arrêt « Route Sidi Medien » ignoré (coordonnées hors du Grand Tunis)
+  - Arrêt « Griaat » ignoré (coordonnées hors du Grand Tunis)
+  - Arrêt « Entree Griaat » ignoré (coordonnées hors du Grand Tunis)
+- **Bus 23C : Rabattement Slimen Kahia → Sidi Hmida**
+  - Segment de 3.6 km sans arrêt entre « 20 Mars L23c/d » et « Poulailler Hmaiem » (à vérifier)
+  - Segment de 4.6 km sans arrêt entre « Hmaiem » et « Entree Fejja » (à vérifier)
+  - Segment de 3.6 km sans arrêt entre « Ecole Fejja » et « Croisement Enfaiedh » (à vérifier)
+- **Bus 23C : Sidi Hmida → Rabattement Slimen Kahia**
+  - Segment de 3.6 km sans arrêt entre « Croisement Enfaiedh » et « Ecole Fejja » (à vérifier)
+  - Segment de 4.6 km sans arrêt entre « Entree Fejja » et « Hmaiem » (à vérifier)
+  - Segment de 3.7 km sans arrêt entre « Poulailler Hmaiem » et « 20 Mars L23c/d » (à vérifier)
+- **Bus 23D : Rabattement Slimen Kahia → Drijet**
+  - Segment de 3.6 km sans arrêt entre « 20 Mars L23c/d » et « Poulailler Hmaiem » (à vérifier)
+  - Segment de 4.6 km sans arrêt entre « Hmaiem » et « Entree Fejja » (à vérifier)
+- **Bus 23D : Drijet → Rabattement Slimen Kahia**
+  - Segment de 4.6 km sans arrêt entre « Entree Fejja » et « Hmaiem » (à vérifier)
+  - Segment de 3.7 km sans arrêt entre « Poulailler Hmaiem » et « 20 Mars L23c/d » (à vérifier)
+- **Bus 33A/ : Jardin Thameur → Terminus Taieb Mhiri**
+  - Segment de 5.1 km sans arrêt entre « Cite Kouier » et « Lycee Mixte Sidi Hsin » (à vérifier)
+  - Segment de 3.9 km sans arrêt entre « Salle Ferdaoues » et « Croisement Birine L33a/ » (à vérifier)
+  - Segment de 4.0 km sans arrêt entre « Sidi Abdallah » et « Terminus Taieb Mhiri » (à vérifier)
+- **Bus 34 : Jardin Thameur → Epicier Lagraa**
+  - Arrêt « Firma L34 » ignoré (coordonnées hors du Grand Tunis)
+  - Segment de 4.2 km sans arrêt entre « Ghoul Kammoun » et « El Alia » (à vérifier)
+  - Segment de 3.7 km sans arrêt entre « El Mnagaa » et « Epicier Lagraa » (à vérifier)
+- **Bus 34 : Epicier Lagraa → Jardin Thameur**
+  - Arrêt « Firma L34 » ignoré (coordonnées hors du Grand Tunis)
+  - Segment de 3.7 km sans arrêt entre « Epicier Lagraa » et « El Mnagaa » (à vérifier)
+  - Segment de 4.2 km sans arrêt entre « El Alia » et « Ghoul Kammoun » (à vérifier)
+- **Bus 89 : Jardin Thameur → Montazah**
+  - Segment de 3.4 km sans arrêt entre « Souk Mellassine » et « Cite Essalama » (à vérifier)
+- **Bus 89 : Montazah → Jardin Thameur**
+  - Segment de 3.3 km sans arrêt entre « Depot Snt Sijoumi » et « Souk Mellassine » (à vérifier)
+- **Bus 94 : Rabattement Slimen Kahia → Terminus Tebourba**
+  - Segment de 3.1 km sans arrêt entre « Marché Mornagiaa » et « Guitouni » (à vérifier)
+  - Segment de 4.0 km sans arrêt entre « Croisement Sidi Ali Hattab » et « Aeroport Borj Amri » (à vérifier)
+- **Bus 94Retour : Terminus Tebourba → Rabattement Slimen Kahia**
+  - Segment de 4.0 km sans arrêt entre « Aeroport Borj Amri » et « Croisement Sidi Ali Hattab » (à vérifier)
+  - Segment de 3.1 km sans arrêt entre « Guitouni » et « Marché Mornagiaa » (à vérifier)
+- **Bus 16B : Rabattement Khaireddine Mannouba → Terminus Tebourba**
+  - Segment de 4.3 km sans arrêt entre « Hammed » et « Nouvelle Hammed » (à vérifier)
+- **Bus 16BRetour : Terminus Tebourba → Rabattement Khaireddine Mannouba**
+  - Segment de 4.3 km sans arrêt entre « Nouvelle Hammed » et « Hammed » (à vérifier)
+- **Bus 44D/ : Depot Charguia → Cité Monji Slim Terminus 44b 44d/**
+  - Arrêt « Cite Monji Slim » ignoré (coordonnées incohérentes)
+- **Bus 44D/Retour : Cité Monji Slim Terminus 44b 44d/ → Depot Charguia**
+  - Arrêt « Cite Monji Slim » ignoré (coordonnées incohérentes)
+- **Bus 26A : Station Barcelone → Station de Bus Mornag**
+  - Arrêt « Sprolos » ignoré (coordonnées incohérentes)
+  - Arrêt « Cité Bel Air » ignoré (coordonnées incohérentes)
+- **Bus 26ARetour : Station de Bus Mornag → Station Barcelone**
+  - Arrêt « Cité Bel Air » ignoré (coordonnées incohérentes)
+- **Bus 37 : Station de Bus Mornag → Terminus Borj Cedria**
+  - Arrêt « Cité Bel Air » ignoré (coordonnées incohérentes)
+- **Bus 37Retour : Terminus Borj Cedria → Station de Bus Mornag**
+  - Arrêt « Cité Bel Air » ignoré (coordonnées incohérentes)
+- **Bus 26B : Station Barcelone → Station de Bus Mornag**
+  - Arrêt « Cité Bel Air » ignoré (coordonnées incohérentes)
+- **Bus 26BRetour : Station de Bus Mornag → Station Barcelone**
+  - Arrêt « Cité Bel Air » ignoré (coordonnées incohérentes)
+- **Bus 59A : Station Barcelone → Mourouj 1**
+  - Segment de 3.4 km sans arrêt entre « Hammam Lacagna » et « Pont Mourouj 2 » (à vérifier)
+- **Bus 59ARetour : Mourouj 1 → Station Barcelone**
+  - Segment de 3.4 km sans arrêt entre « Pont Mourouj 2 » et « Hammam Lacagna » (à vérifier)
