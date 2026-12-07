@@ -10,8 +10,24 @@ Projet universitaire — SUP'COM, INDP2 A, 2026-2027.
 
 ## État du projet
 
-🚧 **En construction — Phase 1 (préparation de l'environnement).**
+✅ **Version 1.0.0 fonctionnelle** — APK de publication testé sur un Samsung Galaxy A23.
 Voir [`docs/PROGRESS.md`](docs/PROGRESS.md) pour l'avancement détaillé.
+
+### Fonctionnalités
+
+| Statut | Fonctionnalité |
+|---|---|
+| ✅ Complet | Recherche hors ligne de lieux, arrêts, quartiers (fautes de frappe et alias tolérés) |
+| ✅ Complet | Départ / arrivée par GPS, par recherche ou par point choisi sur la carte |
+| ✅ Complet | Calcul d'itinéraire sur le téléphone, hors ligne : métro 1-6, TGM, lignes SNCFT A et E, 121 lignes de bus Transtu |
+| ✅ Complet | Profils Rapide / Économique / Confortable (classement seulement) |
+| ✅ Complet | Détail sur la carte, provenance de chaque tracé, source et confiance de chaque durée |
+| ✅ Complet | Favoris et recherches récentes, écran « À propos des données » |
+| ⚠️ Estimé | Toutes les durées : fréquences moyennes, pas d'horaires réels ; attente bus = hypothèse |
+| ⚠️ Partiel | Données de bus 2019-2022 (dernières données ouvertes), certaines lignes absentes |
+| ⚠️ Simplifié | Tracés d'arrêt en arrêt ; marche estimée à vol d'oiseau × 1,3 |
+| 🌐 Internet | Fond de carte OpenStreetMap seulement |
+| ❌ Exclu | Ligne D du RFR, temps réel, prochains départs, tarifs, louages/taxis, arabe/anglais, notifications |
 
 ## Principes
 
@@ -29,8 +45,16 @@ Voir [`docs/PROGRESS.md`](docs/PROGRESS.md) pour l'avancement détaillé.
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Décisions techniques et paramètres approuvés, avec leurs justifications |
 | [`docs/PROGRESS.md`](docs/PROGRESS.md) | Ce qui est fait, en cours, à faire |
 | [`data/SOURCES.md`](data/SOURCES.md) | Sources de données : URL, date, licence, problèmes connus |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Architecture, dossiers du code, écrans, planificateur |
+| [`docs/BUILD.md`](docs/BUILD.md) | Commandes : tests, lancement, APK, signature, données |
+| [`docs/TESTS.md`](docs/TESTS.md) | Tests automatiques et liste de tests manuels |
+| [`docs/INSTALLATION_APK.md`](docs/INSTALLATION_APK.md) | Installer l’APK sur un téléphone |
 
 ## Installation (développeurs)
 
-Les instructions complètes seront ajoutées à la fin de la Phase 1
-(Git, Flutter, Android Studio). Voir `CLAUDE.md` en attendant.
+Environnement : voir `CLAUDE.md` (section *Environment*). Commandes (tests, lancement sur
+téléphone, APK, reconstruction des données) : [`docs/BUILD.md`](docs/BUILD.md).
+
+## Installer l'APK (utilisateurs)
+
+Voir [`docs/INSTALLATION_APK.md`](docs/INSTALLATION_APK.md).

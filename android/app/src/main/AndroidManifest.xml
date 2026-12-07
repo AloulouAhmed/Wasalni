@@ -1,6 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Map background tiles (OpenStreetMap) -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- "Ma position" button -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <application
-        android:label="wasalni"
+        android:label="Wasalni"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -31,3 +31,6 @@ data/raw/large/
 .DS_Store
 Thumbs.db
 *.log
+
+# Built APK copies (too big for Git, shared separately)
+/dist/

@@ -43,7 +43,7 @@ métro léger 1-6, TGM, SNCFT suburban lines A and E). University project (SUP'C
    timetable planner.
 7. RFR line D is excluded from routing (W5).
 
-## Architecture (planned)
+## Architecture
 
 ```
 PC (one-time):  data/raw/* ──► tool/build_network.dart ──► assets/network.json, assets/places.json
@@ -65,4 +65,19 @@ Phone (APK):    UI (Flutter) ─► search (offline) / map picking ─► planne
 
 ## Commands
 
-To be filled in once Flutter is installed (run, test, build APK, rebuild data).
+Details in `docs/BUILD.md`. In Git Bash first: `export PATH="$PATH:/c/dev/flutter/bin"`.
+
+- Check: `flutter analyze` · Tests: `flutter test` (must stay green)
+- Run on phone: `flutter run -d R58T319L43F --no-resident` (non-interactive)
+- CLI planner: `dart run tool/plan_cli.dart "Ariana" "Ben Arous" 08:00 rapide`
+- Rebuild data: `dart run tool/build_network.dart` (optional `dart run tool/fetch_osm.dart` first)
+- Release APK: `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk`;
+  copy to `dist/Wasalni-<version>.apk` (gitignored). Signed with `android/key.properties` +
+  `android/app/wasalni-release.jks` (local only, never commit); falls back to the debug key.
+- adb: `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`; UI can be checked with
+  `adb exec-out screencap -p > shot.png` and `adb shell input tap X Y`.
+
+## Status (2026-12-07)
+
+Version 1.0.0 complete: all screens implemented, release APK verified on the Samsung A23.
+Code map and screens: `docs/ARCHITECTURE.md`. Remaining items: `docs/PROGRESS.md`.

@@ -10,27 +10,40 @@ Mettre à jour ce fichier à la fin de chaque séance de travail.
 
 ## Phase 1 — Préparation de l'ordinateur ✅
 
-- [x] Git installé (2.56.1) et identité configurée
-- [x] Compte GitHub et dépôt privé `AloulouAhmed/Wasalni`
-- [x] Dossier du projet `C:\wasalni`, premiers documents
-- [x] Premier envoi (push) vers GitHub
-- [x] Flutter SDK 3.50.2 (Dart 3.14.2) dans `C:\dev\flutter` (clone Git, branche stable), ajouté au PATH utilisateur
-- [x] Android Studio, SDK Android (plateforme 37, build-tools 36), command-line tools, licences acceptées ; émulateur `Medium_Phone_API_37.0` (accélération WHPX OK)
-- [x] `flutter doctor` sans erreur (2026-12-07)
+- [x] Git, compte GitHub, dépôt privé `AloulouAhmed/Wasalni`
+- [x] Flutter SDK 3.50.2 (Dart 3.14.2) dans `C:\dev\flutter`
+- [x] Android Studio, SDK Android, NDK 28.2, émulateur `Medium_Phone_API_37.0`
 - [x] Téléphone réel de test : Samsung Galaxy A23 (SM-A235F), Android 14, débogage USB actif
 
-## Phase 2 — Création du projet et des données ⏳
+## Phase 2 — Projet et données ✅ (2026-12-07)
 
-- [ ] `flutter create`, structure des dossiers
-- [ ] Récupération des données brutes (`data/raw/`)
-- [ ] Script de préparation `tool/build_network.dart` → `assets/network.json`, `assets/places.json`
-- [ ] Fichier unique de paramètres (D8)
+- [x] `flutter create` (Android uniquement), dépendances : flutter_map, latlong2, geolocator,
+      shared_preferences
+- [x] Données brutes dans `data/raw/` (Transtu, SNCFT GTFS, OSM) — voir `data/SOURCES.md`
+- [x] `tool/build_network.dart` → `assets/network.json` (961 arrêts, 198 sens de lignes),
+      `assets/places.json` (1 536 lieux), rapport `data/BUILD_REPORT.md`
+- [x] Fichier unique de paramètres `lib/config/parameters.dart` (D8)
 
-## Phase 3 — Implémentation ⏳
+## Phase 3 — Implémentation ✅ (2026-12-07)
 
-- [ ] Planificateur (routage par fréquences inspiré de RAPTOR) + tests
-- [ ] Recherche hors ligne
-- [ ] Sélection sur la carte
-- [ ] Écrans : recherche, résultats, détail + carte, favoris, « À propos des données »
+- [x] Planificateur (routage par fréquences inspiré de RAPTOR) + tests
+- [x] Recherche hors ligne (fautes tolérées, alias)
+- [x] Sélection sur la carte (épingle, arrêts proches, messages « trop loin » / « hors zone »)
+- [x] Écrans : itinéraire, recherche, résultats, détail + carte, Mes trajets, À propos des données
+- [x] GPS « Ma position »
 
-## Phase 4-6 — Tests, APK, présentation ⏳
+## Phase 4-5 — Tests et APK ✅ (2026-12-07)
+
+- [x] 21 tests automatiques, `flutter analyze` sans remarque
+- [x] Essais sur le Samsung A23 (voir `docs/TESTS.md`)
+- [x] Clé de signature créée (hors Git), APK de publication signé : `flutter build apk --release`
+- [x] APK installé et lancé sur le téléphone sans le PC
+
+## À faire / pistes
+
+- [ ] Essais complets par le développeur sur son téléphone (liste dans `docs/TESTS.md`)
+- [ ] Transmettre l'APK à l'enseignante (`docs/INSTALLATION_APK.md`)
+- [ ] Icône d'application personnalisée (actuellement l'icône Flutter par défaut)
+- [ ] Phase 6 : support de présentation (architecture : `docs/ARCHITECTURE.md`)
+- [ ] Pistes non prévues dans le MVP : tracés suivant les rues, données de bus plus récentes si
+      Transtu en publie, ligne D si des données fiables apparaissent

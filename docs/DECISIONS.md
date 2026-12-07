@@ -97,3 +97,35 @@ Git + dépôt GitHub privé, `README.md`, `CLAUDE.md` (lu automatiquement par Cl
 `docs/DECISIONS.md`, `docs/PROGRESS.md`, `data/SOURCES.md`. Un commit après chaque étape qui
 fonctionne. Code placé dans `C:\wasalni` : le chemin ne doit contenir ni accents ni espaces
 (le système de build Android échoue sur les chemins non-ASCII sous Windows).
+
+## D11 — Bibliothèque d'interface `material_ui` (2026-12-07)
+
+Depuis Flutter 3.47, `package:flutter/material.dart` est marqué obsolète au profit du paquet
+`material_ui` (utilisé par le modèle `flutter create`). Tout le code de l'interface importe
+`package:material_ui/material_ui.dart`. L'attribution OpenStreetMap est un simple texte maison
+(`OsmAttribution`) pour ne pas mélanger les deux bibliothèques Material.
+
+## D12 — Fond de carte : tuiles publiques OpenStreetMap (2026-12-07)
+
+Gratuites, sans clé ; nécessitent Internet. Conformément à la politique d'usage d'OSM :
+identifiant d'application (`com.aloulouahmed.wasalni`) envoyé, attribution « © contributeurs
+OpenStreetMap » toujours visible, usage limité (projet universitaire, quelques utilisateurs).
+Pas de carte hors ligne (décision D6).
+
+## D13 — Tracés simplifiés d'arrêt en arrêt (2026-12-07)
+
+Les lignes sont dessinées en reliant leurs arrêts successifs (pas de géométrie des rues), et la
+marche en ligne droite pointillée. L'écran de détail l'indique (« Tracé simplifié »).
+
+## D14 — Signature de l'APK (2026-12-07)
+
+Clé RSA 2048 bits créée localement (`android/app/wasalni-release.jks`, mots de passe dans
+`android/key.properties`), jamais envoyée sur GitHub. Sans ces fichiers, la compilation de
+publication retombe sur la clé de débogage (voir `docs/BUILD.md`). APK universel (≈ 51 Mo) pour
+s'installer sur tout téléphone Android 7+.
+
+## D15 — Calcul sur le fil principal (2026-12-07)
+
+Le calcul d'un itinéraire prend ≈ 30-100 ms sur PC et reste court sur téléphone : il est lancé
+juste après l'affichage de l'indicateur de chargement, sans isolat séparé (code plus simple).
+À revoir si le réseau grossit beaucoup.
