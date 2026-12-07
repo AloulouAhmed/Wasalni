@@ -2,7 +2,8 @@
 
 | Fichier | Contenu |
 |---|---|
-| `Wasalni_MobSF_Analyse_Securite.pdf` | Présentation en français (14 diapositives) |
+| `Wasalni_MobSF_Analyse_Securite.pdf` | Présentation en français, version simplifiée (11 diapositives). L'ancienne version détaillée (14 diapositives) se trouve dans l'historique Git, commit `7e54453` |
+| `Guide_Oral_MobSF.md` | Préparation personnelle de l'oral (**à ne pas rendre**) : quoi dire, termes, questions possibles |
 | `presentation/slides.html` | Source modifiable de la présentation (HTML/CSS) |
 | `Analyse_technique_MobSF.md` | Analyse technique détaillée : méthode, chaque résultat, classement, solutions, limites |
 | `mobsf_report/MobSF_Wasalni-1.1.0_report.json` | Rapport MobSF original complet (scan de référence) |

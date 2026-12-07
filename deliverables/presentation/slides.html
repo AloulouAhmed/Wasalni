@@ -2,11 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Wasalni – Analyse de sécurité MobSF</title>
+<title>Wasalni – Analyse de sécurité avec MobSF</title>
 <!--
-  Source éditable de la présentation. Chaque <section class="slide"> = une diapositive 1280×720.
-  PDF : voir deliverables/README.md (impression par Microsoft Edge sans interface).
-  Les images viennent de ../screenshots/ (captures réelles de MobSF v4.7.1).
+  Source modifiable de la présentation (version simplifiée, 11 diapositives).
+  Chaque <section class="slide"> = une page de 1280 × 720 px.
+  PDF : voir deliverables/README.md (impression avec Microsoft Edge).
+  Images : ../screenshots/ (vraies captures de MobSF v4.7.1, scan du 7 décembre 2026).
+  La version détaillée précédente (14 diapositives) est dans l'historique Git (commit 7e54453).
 -->
 <style>
   @page { size: 1280px 720px; margin: 0; }
@@ -15,56 +17,64 @@
     --bg: #F5F7FA; --red: #D93A3A; --amber: #E6A100; --teal: #138EA8; --green: #23944B; --grey: #6B7280;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #fff; }
   body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; padding: 56px 72px 64px;
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; padding: 48px 72px 60px;
            page-break-after: always; break-after: page; background: #fff; }
   .slide:last-child { page-break-after: auto; break-after: auto; }
   .kicker { font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
-  h1 { font-size: 40px; line-height: 1.15; color: var(--navy); margin: 6px 0 22px; font-weight: 700; }
-  h2 { font-size: 20px; color: var(--navy); margin-bottom: 8px; }
-  p, li { font-size: 19px; line-height: 1.45; }
-  ul { padding-left: 22px; } li { margin-bottom: 7px; }
-  .muted { color: var(--muted); } .small { font-size: 15px; } .tiny { font-size: 13px; }
-  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; }
-  .footer { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between;
+  h1 { font-size: 38px; line-height: 1.15; color: var(--navy); margin: 6px 0 20px; font-weight: 700; }
+  h2 { font-size: 20px; color: var(--navy); margin-bottom: 6px; }
+  p, li { font-size: 19px; line-height: 1.42; }
+  ul { padding-left: 22px; } li { margin-bottom: 6px; }
+  .muted { color: var(--muted); } .small { font-size: 16px; }
+  .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; }
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 20px; display: flex; justify-content: space-between;
             font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-  .cols-3-2 { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: start; }
-  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
   .shot { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 18px rgba(20,54,92,.12); width: 100%; display: block; }
-  .cap { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .cap { font-size: 13px; color: var(--muted); margin-top: 5px; }
   table { border-collapse: collapse; width: 100%; }
-  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); font-size: 16px; vertical-align: top; }
-  th { background: var(--navy); color: #fff; font-weight: 600; font-size: 15px; }
-  .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; }
-  .c-conf { background: var(--red); } .c-pot { background: var(--amber); color: #3a2a00; } .c-info { background: var(--teal); }
-  .c-fp { background: var(--grey); } .c-ok { background: var(--green); }
-  .sev { font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 5px; color: #fff; }
-  .s-high { background: var(--red); } .s-warn { background: var(--amber); color: #3a2a00; } .s-info { background: var(--teal); }
-  .s-sec { background: var(--green); } .s-hot { background: var(--grey); }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 17px; vertical-align: top; }
+  th { background: var(--navy); color: #fff; font-weight: 600; font-size: 16px; }
+  .chip { display: inline-block; padding: 2px 11px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .c-real { background: var(--red); } .c-pot { background: var(--amber); color: #3a2a00; }
+  .c-info { background: var(--teal); } .c-fp { background: var(--grey); } .c-ok { background: var(--green); }
+  .def { font-size: 15px; color: var(--muted); font-style: italic; }
+  .callout { border-left: 5px solid var(--blue); background: #EEF5FF; padding: 12px 18px; border-radius: 0 10px 10px 0; font-size: 18px; line-height: 1.4; }
+  .warn { border-left-color: var(--amber); background: #FFF7E3; }
   /* Title slide */
   .title { background: linear-gradient(135deg, #0E2742 0%, #14365C 55%, #1F6FD1 100%); color: #fff; padding: 90px 96px; }
-  .title h1 { color: #fff; font-size: 54px; margin: 18px 0 18px; }
+  .title h1 { color: #fff; font-size: 54px; margin: 18px 0; }
   .title .kicker { color: #9CC7FF; }
-  .title p { font-size: 22px; color: #DCE8F7; }
-  .title .meta { position: absolute; left: 96px; bottom: 70px; font-size: 17px; color: #BFD5EE; line-height: 1.6; }
+  .title p { font-size: 23px; color: #DCE8F7; }
+  .title .meta { position: absolute; left: 96px; bottom: 70px; font-size: 18px; color: #BFD5EE; line-height: 1.6; }
   .logo { width: 84px; height: 84px; border-radius: 22px; background: linear-gradient(135deg,#1F6FD1,#14365C);
           border: 2px solid rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; }
-  /* Score */
-  .big { font-size: 96px; font-weight: 800; color: var(--green); line-height: 1; }
-  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 10px; }
-  .step { background: var(--bg); border: 1px solid var(--line); border-top: 5px solid var(--blue); border-radius: 12px; padding: 14px 14px; }
-  .step b { display: block; color: var(--navy); font-size: 17px; margin-bottom: 6px; }
-  .step span { font-size: 15px; line-height: 1.4; color: var(--ink); display: block; }
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .step { background: var(--bg); border: 1px solid var(--line); border-top: 5px solid var(--blue); border-radius: 12px; padding: 14px 16px; }
+  .step b { display: block; color: var(--navy); font-size: 18px; margin-bottom: 4px; }
+  .step span { font-size: 16px; line-height: 1.4; display: block; }
   .num { color: var(--blue); font-weight: 800; font-size: 22px; }
-  .kv td:first-child { color: var(--muted); width: 230px; }
-  .kv td { font-size: 17px; }
-  pre { background: #0F1B2A; color: #E3ECF7; border-radius: 10px; padding: 12px 16px; font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; }
-  .hl { color: #FFD166; }
-  .callout { border-left: 5px solid var(--blue); background: #EEF5FF; padding: 12px 18px; border-radius: 0 10px 10px 0; font-size: 18px; }
-  .warn { border-left-color: var(--amber); background: #FFF7E3; }
+  /* 4 categories */
+  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .cat { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fff; }
+  .cat h2 { font-size: 19px; margin: 8px 0 4px; }
+  .cat .def { margin-bottom: 8px; }
+  .cat li { font-size: 16px; margin-bottom: 4px; }
+  .cat.real { border-top: 6px solid var(--red); } .cat.pot { border-top: 6px solid var(--amber); }
+  .cat.info { border-top: 6px solid var(--teal); } .cat.fp { border-top: 6px solid var(--grey); }
+  /* Finding slides: 4 questions */
+  .q4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 14px; }
+  .q { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .q h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin-bottom: 4px; }
+  .q p { font-size: 17px; line-height: 1.4; }
+  .q.prop { background: #EEF8F1; border-color: #BFE3CB; }
+  .q.prop h3 { color: var(--green); }
+  .titlerow { display: flex; align-items: center; gap: 14px; }
+  .titlerow h1 { margin-bottom: 12px; }
 </style>
 </head>
 <body>
@@ -75,254 +85,213 @@
     <svg width="46" height="46" viewBox="0 0 24 24" fill="#fff"><path d="M21 3 3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/></svg>
   </div>
   <div class="kicker" style="margin-top:34px">Projet universitaire · SUP'COM · INDP2 A</div>
-  <h1>Wasalni : analyse de sécurité<br>statique avec MobSF</h1>
-  <p>Ce que MobSF a détecté, ce qui est réel, ce qui est un faux positif, et ce qu'on peut corriger</p>
+  <h1>Wasalni : analyse de sécurité<br>avec MobSF</h1>
+  <p>Ce que l'outil a trouvé, ce qui est vraiment important, et ce que nous proposons</p>
   <div class="meta">
-    APK analysé : <b>Wasalni 1.1.0</b> (com.aloulouahmed.wasalni)<br>
-    Outil : Mobile Security Framework <b>v4.7.1</b> (Docker) · Analyse du 7 décembre 2026
+    Application analysée : <b>Wasalni 1.1.0</b> (Android)<br>
+    Outil : <b>MobSF v4.7.1</b> · Analyse du 7 décembre 2026
   </div>
 </section>
 
 <!-- 2. Contexte -->
 <section class="slide">
   <div class="kicker">Contexte</div>
-  <h1>Wasalni : que faut-il protéger ?</h1>
+  <h1>De quoi parle-t-on ?</h1>
   <div class="cols">
-    <div>
-      <p>Planificateur de trajets en transport public pour le <b>Grand Tunis</b> (bus, métro, TGM, trains de banlieue), sur Android.</p>
-      <ul style="margin-top:14px">
-        <li><b>Aucun serveur</b>, aucun compte, aucune clé d'API</li>
-        <li>Données de transport <b>intégrées à l'APK</b> ; calcul d'itinéraire sur le téléphone</li>
-        <li>Internet seulement pour le fond de carte OpenStreetMap (HTTPS)</li>
+    <div class="card">
+      <h2>Wasalni</h2>
+      <ul class="small" style="font-size:18px">
+        <li>Application Android qui calcule des trajets en transport public dans le <b>Grand Tunis</b></li>
+        <li><b>Pas de serveur, pas de compte</b> : tout est calculé sur le téléphone</li>
+        <li>Internet sert seulement à afficher le fond de carte (OpenStreetMap)</li>
+        <li>Données gardées sur le téléphone : <b>trajets favoris et récents</b></li>
       </ul>
     </div>
-    <table>
-      <tr><th>Surface d'attaque</th><th>Dans Wasalni</th></tr>
-      <tr><td>Permissions</td><td>Internet, localisation (bouton « Ma position »)</td></tr>
-      <tr><td>Stockage local</td><td>Favoris et trajets récents (SharedPreferences)</td></tr>
-      <tr><td>Réseau</td><td><span class="mono">tile.openstreetmap.org</span>, en HTTPS</td></tr>
-      <tr><td>Composants</td><td>1 activité (lanceur), services et récepteurs des bibliothèques</td></tr>
-      <tr><td>Secrets</td><td>Aucun : la clé de signature n'est pas dans le dépôt</td></tr>
-    </table>
+    <div class="card">
+      <h2>MobSF</h2>
+      <p class="small" style="font-size:18px"><b>Mobile Security Framework</b> : outil gratuit et open source qui cherche automatiquement les problèmes de sécurité d'une application mobile.</p>
+      <h2 style="margin-top:14px">Analyse statique</h2>
+      <p class="small" style="font-size:18px">MobSF examine le fichier de l'application <b>sans la lancer</b>, comme on relit le plan d'une maison sans la visiter.</p>
+      <p class="def" style="margin-top:10px">APK = le fichier d'installation d'une application Android.</p>
+    </div>
   </div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>2 / 14</span></div>
+  <div class="footer"><span>Wasalni · Analyse de sécurité avec MobSF</span><span>2 / 11</span></div>
 </section>
 
-<!-- 3. Méthode -->
+<!-- 3. Méthode et APK -->
 <section class="slide">
-  <div class="kicker">Méthodologie</div>
-  <h1>Une analyse reproductible, locale et gratuite</h1>
+  <div class="kicker">Méthode</div>
+  <h1>Comment l'analyse a été faite</h1>
   <div class="steps">
-    <div class="step"><span class="num">1</span><b>APK de publication</b><span>Wasalni-1.1.0.apk, signé, non modifié ; SHA-256 relevé</span></div>
-    <div class="step"><span class="num">2</span><b>MobSF officiel</b><span>Image Docker officielle (opensecurity), v4.7.1, dans Ubuntu WSL 2</span></div>
-    <div class="step"><span class="num">3</span><b>Scan par API</b><span>Envoi, analyse, puis rapports JSON, PDF et fiche de score</span></div>
-    <div class="step"><span class="num">4</span><b>Vérification</b><span>Manifeste fusionné (aapt), code Dart/Kotlin, code Java décompilé</span></div>
-    <div class="step"><span class="num">5</span><b>Classement</b><span>Confirmé · potentiel · info · faux positif / non applicable</span></div>
+    <div class="step"><span class="num">1</span><b>Prendre l'APK final</b><span>La version 1.1.0 installée sur le téléphone, sans aucune modification</span></div>
+    <div class="step"><span class="num">2</span><b>Lancer MobSF</b><span>Version officielle, dans Docker, sur notre PC (gratuit, rien n'est envoyé sur Internet)</span></div>
+    <div class="step"><span class="num">3</span><b>Analyser</b><span>MobSF produit un score et une liste de résultats</span></div>
+    <div class="step"><span class="num">4</span><b>Vérifier</b><span>Chaque résultat est contrôlé à la main, puis classé</span></div>
   </div>
-  <div class="cols" style="margin-top:28px">
-    <div class="callout">MobSF a recalculé le <b>même SHA-256</b> que le fichier d'origine : c'est bien l'APK de publication qui a été analysé.</div>
-    <div class="callout warn">Captures d'écran : une 2<sup>e</sup> instance MobSF identique, sans écran de connexion, a analysé le <b>même APK</b>. Sa fiche de score est identique à celle du scan de référence.</div>
-  </div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>3 / 14</span></div>
-</section>
-
-<!-- 4. APK -->
-<section class="slide">
-  <div class="kicker">Objet de l'analyse</div>
-  <h1>L'APK analysé</h1>
-  <img class="shot" src="../screenshots/01_information.png" alt="Informations du fichier dans MobSF">
-  <div class="cap">Capture MobSF : informations sur le fichier et l'application</div>
-  <table class="kv" style="margin-top:14px">
-    <tr><td>SHA-256 de l'APK</td><td class="mono">c2259069ce772de35c355686325c86487281f8ae5c79e5151a26e2df1c5c09a8</td></tr>
-    <tr><td>Signature</td><td>Schéma v2 · RSA 2048 · certificat auto-signé <span class="mono">CN=Wasalni, OU=SUPCOM</span> · valide jusqu'en 2054</td></tr>
+  <p class="def" style="margin-top:8px">Docker = logiciel qui lance un programme dans une « boîte » isolée, déjà configurée.</p>
+  <table style="margin-top:16px">
+    <tr><th style="width:300px">APK analysé</th><th>Valeur</th></tr>
+    <tr><td>Application / version</td><td>Wasalni 1.1.0 · <span class="mono">com.aloulouahmed.wasalni</span></td></tr>
+    <tr><td>Versions d'Android</td><td>de 7.0 (minSdk 24) jusqu'aux plus récentes (targetSdk 36)</td></tr>
+    <tr><td>Empreinte SHA-256</td><td><span class="mono">c2259069…c09a8</span> · identique avant et après l'envoi à MobSF</td></tr>
   </table>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>4 / 14</span></div>
+  <p class="def" style="margin-top:8px">Empreinte SHA-256 = « carte d'identité » unique du fichier : si un seul octet change, l'empreinte change.</p>
+  <div class="footer"><span>Wasalni · Analyse de sécurité avec MobSF</span><span>3 / 11</span></div>
 </section>
 
-<!-- 5. Score -->
+<!-- 4. Score -->
 <section class="slide">
   <div class="kicker">Résultat global</div>
-  <h1>Score MobSF : 74/100, note A, « Low Risk »</h1>
-  <img class="shot" src="../screenshots/00_scorecard.png" alt="Fiche de score MobSF" style="width:86%;margin:0 auto">
-  <div class="cap" style="text-align:center">Capture MobSF : fiche de score (AppSec Scorecard), 8 éléments</div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>5 / 14</span></div>
+  <h1>Score MobSF : 74/100, note A, « risque faible »</h1>
+  <img class="shot" src="../screenshots/00_scorecard.png" alt="Fiche de score MobSF" style="width:880px;margin:-4px auto 0">
+  <div class="cap" style="text-align:center">Capture MobSF : fiche de score de Wasalni 1.1.0 (8 éléments)</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:10px">
+    <div class="card" style="padding:10px 14px"><p class="small"><b>8 éléments</b> : 1 high, 3 medium, 2 info, 1 secure, 1 hotspot</p></div>
+    <div class="card" style="padding:10px 14px"><p class="small"><b>Score = indicateur</b>, pas une preuve que l'application est sûre</p></div>
+    <div class="card" style="padding:10px 14px;background:#FFF7E3"><p class="small">Une alerte n'est pas forcément une vraie faille : <b>il faut vérifier</b></p></div>
+  </div>
+  <div class="footer"><span>Wasalni · Analyse de sécurité avec MobSF</span><span>4 / 11</span></div>
 </section>
 
-<!-- 6. Classement -->
+<!-- 5. Classement -->
 <section class="slide">
-  <div class="kicker">Classement</div>
-  <h1>12 résultats vérifiés un par un</h1>
-  <table>
-    <tr><th style="width:44px">#</th><th>Résultat MobSF</th><th style="width:110px">Gravité</th><th style="width:190px">Classement</th><th style="width:150px">Risque réel</th></tr>
-    <tr><td>F1</td><td>Installable sur Android 7.0 (minSdk 24)</td><td><span class="sev s-high">high</span></td><td><span class="chip c-conf">Confirmé</span></td><td>faible à moyen</td></tr>
-    <tr><td>F2</td><td><span class="mono">android:allowBackup</span> absent</td><td><span class="sev s-warn">warning</span></td><td><span class="chip c-conf">Confirmé</span></td><td>faible</td></tr>
-    <tr><td>F8</td><td>Permissions de localisation</td><td><span class="sev s-hot">hotspot</span></td><td><span class="chip c-conf">Confirmé, justifié</span></td><td>faible</td></tr>
-    <tr><td>F9</td><td>Bibliothèques <span class="mono">.so</span> sans canary / RELRO</td><td><span class="sev s-high">high</span>*</td><td><span class="chip c-pot">Potentiel</span> / N.A.</td><td>très faible</td></tr>
-    <tr><td>F5</td><td>Écriture dans les journaux (logs)</td><td><span class="sev s-info">info</span></td><td><span class="chip c-info">Info</span></td><td>très faible</td></tr>
-    <tr><td>F12</td><td>Signature v2 uniquement</td><td><span class="sev s-info">info</span></td><td><span class="chip c-info">Info</span></td><td>nul</td></tr>
-    <tr><td>F3</td><td>Récepteur exporté protégé par <span class="mono">DUMP</span></td><td><span class="sev s-warn">warning</span></td><td><span class="chip c-fp">Faux positif</span></td><td>nul</td></tr>
-    <tr><td>F4</td><td>Générateur aléatoire non sécurisé</td><td><span class="sev s-warn">warning</span></td><td><span class="chip c-fp">Faux positif</span></td><td>nul</td></tr>
-    <tr><td>F6</td><td>Copie dans le presse-papiers</td><td><span class="sev s-info">info</span></td><td><span class="chip c-fp">N.A.</span></td><td>nul</td></tr>
-    <tr><td>F10–11</td><td>APKiD « DexGuard » ; comportement « SMS »</td><td>—</td><td><span class="chip c-fp">Faux positifs</span></td><td>nul</td></tr>
-    <tr><td>F7</td><td>Aucun traqueur (0 / 432)</td><td><span class="sev s-sec">secure</span></td><td><span class="chip c-ok">Point positif</span></td><td>—</td></tr>
+  <div class="kicker">Tri des résultats</div>
+  <h1>Après vérification : 4 catégories</h1>
+  <div class="cats">
+    <div class="cat real">
+      <span class="chip c-real">Problème réel</span>
+      <h2>Vrai, à traiter</h2>
+      <p class="def">Le problème existe vraiment dans Wasalni (risque faible ici).</p>
+      <ul><li>Android 7.0 accepté (minSdk 24)</li><li>Sauvegarde des données autorisée (allowBackup)</li><li>Localisation : réel mais <b>nécessaire</b></li></ul>
+    </div>
+    <div class="cat pot">
+      <span class="chip c-pot">Potentiel</span>
+      <h2>À surveiller</h2>
+      <p class="def">Vrai, mais le risque dépend de conditions peu probables.</p>
+      <ul><li>Une bibliothèque d'Android (DataStore) compilée sans certaines protections mémoire</li></ul>
+    </div>
+    <div class="cat info">
+      <span class="chip c-info">Informatif</span>
+      <h2>Bon à savoir</h2>
+      <p class="def">Observation sans danger direct.</p>
+      <ul><li>Messages techniques (logs) écrits par les bibliothèques</li><li>Type de signature de l'APK</li></ul>
+    </div>
+    <div class="cat fp">
+      <span class="chip c-fp">Faux positif</span>
+      <h2>Fausse alerte</h2>
+      <p class="def">MobSF signale un problème qui n'existe pas dans Wasalni.</p>
+      <ul><li>5 alertes sur du code d'Android ou de Flutter, pas sur notre code (diapo 9)</li></ul>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:16px">En plus : <b>1 point positif</b> confirmé, aucun traqueur. Au total, <b>12 résultats</b> ont été vérifiés un par un.</div>
+  <div class="footer"><span>Wasalni · Analyse de sécurité avec MobSF</span><span>5 / 11</span></div>
+</section>
+
+<!-- 6. minSdk -->
+<section class="slide">
+  <div class="kicker">Résultat important n° 1 · <span class="chip c-real" style="letter-spacing:0">Problème réel</span></div>
+  <h1>L'application s'installe sur Android 7.0</h1>
+  <img class="shot" src="../screenshots/10_manifest_minsdk.png" alt="Résultat MobSF minSdk 24">
+  <div class="cap">Capture MobSF : analyse du manifeste, gravité « high »</div>
+  <div class="q4">
+    <div class="q"><h3>Ce que MobSF a détecté</h3><p>Wasalni accepte Android 7.0 et plus (réglage <span class="mono">minSdk = 24</span>).</p></div>
+    <div class="q"><h3>En termes simples</h3><p>Android 7, 8 et 9 ne reçoivent plus de mises à jour de sécurité de Google. Le téléphone lui-même peut avoir des failles.</p></div>
+    <div class="q"><h3>Pourquoi c'est important pour Wasalni</h3><p>Le risque vient du <b>téléphone</b>, pas de notre code. Mais beaucoup d'usagers des transports ont des téléphones anciens : les exclure a un coût.</p></div>
+    <div class="q prop"><h3>Ce que nous proposons</h3><p>Une <b>décision à prendre</b> : garder Android 7.0 (plus d'utilisateurs) ou exiger Android 10 (plus sûr).</p></div>
+  </div>
+  <div class="footer"><span>Wasalni · Analyse de sécurité avec MobSF</span><span>6 / 11</span></div>
+</section>
+
+<!-- 7. allowBackup -->
+<section class="slide">
+  <div class="kicker">Résultat important n° 2 · <span class="chip c-real" style="letter-spacing:0">Problème réel</span></div>
+  <h1>Les données de l'application peuvent être sauvegardées</h1>
+  <img class="shot" src="../screenshots/11_manifest_allowbackup.png" alt="Résultat MobSF allowBackup">
+  <div class="cap">Capture MobSF : analyse du manifeste, gravité « warning »</div>
+  <div class="q4">
+    <div class="q"><h3>Ce que MobSF a détecté</h3><p>Le réglage <span class="mono">allowBackup</span> n'est pas écrit dans le manifeste, donc Android autorise la sauvegarde par défaut.</p></div>
+    <div class="q"><h3>En termes simples</h3><p>Les données de l'application peuvent être copiées lors d'une sauvegarde (Google Drive, changement de téléphone).</p></div>
+    <div class="q"><h3>Pourquoi c'est important pour Wasalni</h3><p>Seules les données concernées sont les <b>trajets favoris et récents</b>. Pas de mot de passe ni de compte, mais un favori peut révéler un lieu personnel (domicile).</p></div>
+    <div class="q prop"><h3>Ce que nous proposons</h3><p>Ajouter <span class="mono">android:allowBackup="false"</span>. Inconvénient : les favoris ne suivent plus vers un nouveau téléphone.</p></div>
+  </div>
+  <p class="def" style="margin-top:6px">Manifeste = fichier qui décrit l'application à Android (nom, permissions, réglages).</p>
+  <div class="footer"><span>Wasalni · Analyse de sécurité avec MobSF</span><span>7 / 11</span></div>
+</section>
+
+<!-- 8. Localisation et points positifs -->
+<section class="slide">
+  <div class="kicker">Résultat important n° 3 · <span class="chip c-real" style="letter-spacing:0">Réel mais nécessaire</span></div>
+  <h1>La permission de localisation</h1>
+  <img class="shot" src="../screenshots/12_permissions_location.png" alt="Permissions de localisation dans MobSF" style="width:88%">
+  <div class="cap">Capture MobSF : les 2 permissions de localisation, marquées « dangerous »</div>
+  <div class="q4">
+    <div class="q"><h3>Ce que MobSF a détecté</h3><p>2 permissions « dangereuses » : position précise (GPS) et position approximative.</p></div>
+    <div class="q"><h3>En termes simples</h3><p>Une permission « dangereuse » touche à la vie privée : l'utilisateur doit l'accepter lui-même.</p></div>
+    <div class="q"><h3>Pourquoi c'est important pour Wasalni</h3><p>Elle sert au bouton « Ma position » pour trouver les arrêts proches. Elle est demandée au clic, et la position <b>reste sur le téléphone</b>.</p></div>
+    <div class="q prop"><h3>Ce que nous proposons</h3><p><b>La garder</b> : elle est utile, et l'application marche aussi sans (recherche ou choix sur la carte).</p></div>
+  </div>
+  <div class="callout" style="margin-top:12px;font-size:17px"><b>Points positifs confirmés :</b> 0 traqueur · Internet uniquement en HTTPS (chiffré) · aucun mot de passe ni clé secrète dans l'APK</div>
+  <div class="footer"><span>Wasalni · Analyse de sécurité avec MobSF</span><span>8 / 11</span></div>
+</section>
+
+<!-- 9. Faux positifs -->
+<section class="slide">
+  <div class="kicker"><span class="chip c-fp" style="letter-spacing:0">Faux positifs</span></div>
+  <h1>Pourquoi certaines alertes ne s'appliquent pas</h1>
+  <p style="font-size:18px">Un APK contient notre code <b>et</b> de nombreuses bibliothèques (Flutter, Android). MobSF analyse tout, avec des règles générales, donc certaines alertes visent du code qui n'est pas le nôtre ou qui est sans danger.</p>
+  <table style="margin-top:12px">
+    <tr><th style="width:38%">Ce que MobSF signale</th><th>Ce que c'est vraiment (vérifié)</th></tr>
+    <tr><td>Générateur de nombres aléatoires « non sûr »</td><td>Une bibliothèque Android tire au hasard un <b>délai de 5 à 6 s</b>. Aucun secret, aucun chiffrement.</td></tr>
+    <tr><td>Composant accessible aux autres applications</td><td>Protégé par une permission que <b>seul le système</b> Android peut avoir.</td></tr>
+    <tr><td>Copie dans le presse-papiers</td><td>Le copier-coller normal des champs de texte, fait <b>par l'utilisateur</b>.</td></tr>
+    <tr><td>Protection « DexGuard » détectée</td><td>Nous n'utilisons pas DexGuard : c'est <b>R8</b>, l'outil gratuit qui réduit la taille du code.</td></tr>
+    <tr><td>Lecture des SMS</td><td>Faux : Wasalni ne demande <b>aucune</b> permission SMS, il ne peut donc pas les lire.</td></tr>
   </table>
-  <p class="tiny muted" style="margin-top:6px">* Le tableau des bibliothèques natives n'entre pas dans le calcul de la fiche de score.</p>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>6 / 14</span></div>
+  <p class="def" style="margin-top:8px">Bibliothèque = code écrit par d'autres et réutilisé dans l'application.</p>
+  <div class="footer"><span>Wasalni · Analyse de sécurité avec MobSF</span><span>9 / 11</span></div>
 </section>
 
-<!-- 7. Manifeste -->
+<!-- 10. Recommandations -->
 <section class="slide">
-  <div class="kicker">Manifeste Android</div>
-  <h1>Deux réglages réels, un faux positif</h1>
-  <img class="shot" src="../screenshots/05_manifest.png" alt="Analyse du manifeste dans MobSF" style="width:100%">
-  <div class="cols" style="margin-top:14px;grid-template-columns:1fr 1fr 1fr;gap:16px">
-    <div class="card"><h2>F1 · minSdk 24</h2><p class="small">Android 7 à 9 ne reçoivent plus de correctifs. Le risque vient de l'<b>appareil</b>, pas du code de Wasalni.</p></div>
-    <div class="card"><h2>F2 · allowBackup</h2><p class="small">Seuls favoris et trajets récents sont sauvegardables. Depuis Android 12, <span class="mono">adb backup</span> les exclut déjà.</p></div>
-    <div class="card"><h2>F3 · DUMP</h2><p class="small">La permission <span class="mono">DUMP</span> est réservée au système (<i>signature|privileged</i>) : aucune autre application ne peut l'obtenir.</p></div>
-  </div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>7 / 14</span></div>
-</section>
-
-<!-- 8. Code -->
-<section class="slide">
-  <div class="kicker">Analyse du code</div>
-  <h1>Les alertes de code viennent des bibliothèques</h1>
-  <img class="shot" src="../screenshots/06_code_analysis.png" alt="Analyse du code dans MobSF">
-  <div class="cols-3-2" style="margin-top:16px">
-    <div>
-      <pre>// defpackage/to.java, décompilé par MobSF (AndroidX ProfileInstallerInitializer)
-...postDelayed(new to(context, 1),
-    <span class="hl">new Random().nextInt(Math.max(1000, 1)) + 5000</span>);</pre>
-      <p class="small" style="margin-top:8px"><b>F4</b> : le nombre aléatoire fixe seulement un <b>délai de 5 à 6 s</b> ; aucun usage cryptographique.</p>
-    </div>
-    <div>
-      <p class="small"><b>F5 Journaux</b> : appels <span class="mono">Log</span> dans Flutter, AndroidX et geolocator ; le code Dart de Wasalni n'a <b>aucun</b> <span class="mono">print</span>.</p>
-      <p class="small" style="margin-top:8px"><b>F6 Presse-papiers</b> : copier-coller des champs de texte par le moteur Flutter, à la demande de l'utilisateur.</p>
-    </div>
-  </div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>8 / 14</span></div>
-</section>
-
-<!-- 9. Binaires et APKiD -->
-<section class="slide">
-  <div class="kicker">Binaires natifs et APKiD</div>
-  <h1>Des alertes « high » qui ne s'appliquent pas à Flutter</h1>
-  <img class="shot" src="../screenshots/07b_binary_armeabi_crop.png" alt="Analyse des bibliothèques natives dans MobSF">
-  <div class="cap">Capture MobSF : bibliothèques natives, architecture armeabi-v7a (mêmes résultats pour arm64-v8a et x86_64)</div>
-  <div class="cols" style="margin-top:12px;gap:28px">
-    <div>
-      <p class="small"><b>F9 · <span class="mono">libapp.so</span></b> = code <b>Dart compilé AOT</b>. Le compilateur Dart ne produit ni canaris ni RELRO : ces protections visent les débordements mémoire du C. <span class="chip c-fp">N.A.</span></p>
-      <p class="small" style="margin-top:6px"><b><span class="mono">libdatastore_shared_counter.so</span></b> : AndroidX DataStore (tiers), à suivre via les mises à jour. <span class="chip c-pot">Potentiel</span></p>
-    </div>
-    <div>
-      <table>
-        <tr><th>APKiD (extrait du rapport)</th><th>Détail</th></tr>
-        <tr><td class="small">Packer</td><td class="small">DexGuard</td></tr>
-        <tr><td class="small">Manipulator · Anti-VM</td><td class="small">Resources Confusion · <span class="mono">Build.FINGERPRINT</span></td></tr>
-        <tr><td class="small">Compiler</td><td class="small"><b>r8</b></td></tr>
-      </table>
-      <p class="small" style="margin-top:6px"><b>F10</b> : pas de DexGuard dans le projet ; c'est <b>R8</b> (gratuit, activé par Flutter) qui déclenche ces signatures. <span class="chip c-fp">Faux positif</span></p>
-    </div>
-  </div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>9 / 14</span></div>
-</section>
-
-<!-- 10. Permissions et vie privée -->
-<section class="slide">
-  <div class="kicker">Permissions, réseau, vie privée</div>
-  <h1>Ce qui est bien fait</h1>
-  <img class="shot" src="../screenshots/03_permissions.png" alt="Permissions dans MobSF" style="width:86%;margin:-6px auto 0">
-  <div class="cap" style="text-align:center">Capture MobSF : permissions de l'application</div>
-  <div class="cols" style="margin-top:12px;gap:28px">
-    <ul class="small" style="font-size:17px">
-      <li><b>F7 · 0 traqueur</b> sur 432 connus ; pas de publicité, d'analytics ni de Firebase</li>
-      <li><b>F8 · Localisation</b> demandée seulement au toucher de « Ma position » ; position traitée <b>sur le téléphone</b>, jamais envoyée</li>
-      <li><b>Réseau</b> : aucun problème ; HTTPS uniquement (HTTP en clair interdit par défaut avec targetSdk 36)</li>
-    </ul>
-    <ul class="small" style="font-size:17px">
-      <li><b>Secrets</b> : aucun dans l'APK ; la clé de signature n'est pas dans Git</li>
-      <li><b>Non débogable</b>, aucun fournisseur ni service exporté</li>
-      <li class="muted">À noter : le serveur des tuiles OSM voit l'adresse IP et la zone affichée (pas la position GPS)</li>
-    </ul>
-  </div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>10 / 14</span></div>
-</section>
-
-<!-- 11. Recommandations -->
-<section class="slide">
-  <div class="kicker">Remédiation</div>
-  <h1>Recommandations : proposées, non appliquées</h1>
+  <div class="kicker">Recommandations</div>
+  <h1>Ce que nous proposons (non appliqué)</h1>
   <table>
-    <tr><th style="width:40px">#</th><th>Action</th><th style="width:300px">Fichier</th><th style="width:260px">Conséquence</th><th style="width:130px">Statut</th></tr>
-    <tr><td>1</td><td><span class="mono">android:allowBackup="false"</span> (ou règles <span class="mono">dataExtractionRules</span>)</td><td class="mono small">android/app/src/main/AndroidManifest.xml</td><td>favoris non transférés vers un nouveau téléphone</td><td><span class="chip c-pot">Proposé</span></td></tr>
-    <tr><td>2</td><td>Garder minSdk 24, ou passer à 29 (Android 10)</td><td class="mono small">android/app/build.gradle.kts</td><td>29 exclut Android 7 à 9</td><td><span class="chip c-info">Décision produit</span></td></tr>
-    <tr><td>3</td><td>Obscurcir le Dart : <span class="mono">--obfuscate --split-debug-info</span></td><td class="mono small">commande de build (docs/BUILD.md)</td><td>aucune ; symboles à garder en privé</td><td><span class="chip c-info">Optionnel</span></td></tr>
-    <tr><td>4</td><td>Mettre à jour Flutter et les dépendances</td><td class="mono small">pubspec.yaml</td><td>corrige les bibliothèques tierces</td><td><span class="chip c-info">Continu</span></td></tr>
-    <tr><td>—</td><td>F3, F4, F6, F10, F11 : faux positifs</td><td>—</td><td>—</td><td><span class="chip c-fp">Rien à faire</span></td></tr>
+    <tr><th style="width:34%">Proposition</th><th>Pourquoi</th><th style="width:25%">Inconvénient</th><th style="width:150px">Statut</th></tr>
+    <tr><td>Interdire la sauvegarde : <span class="mono">allowBackup="false"</span></td><td>Protéger les trajets favoris</td><td>Favoris perdus au changement de téléphone</td><td><span class="chip c-pot">Proposé</span></td></tr>
+    <tr><td>Choisir la version minimale d'Android : 7.0 ou 10</td><td>Android 10 reçoit encore des correctifs</td><td>Android 10 exclut les téléphones plus anciens</td><td><span class="chip c-info">À décider</span></td></tr>
+    <tr><td>Mettre à jour Flutter et les bibliothèques</td><td>Corriger le résultat « potentiel » et les futurs problèmes</td><td>Tester l'application après chaque mise à jour</td><td><span class="chip c-info">Régulier</span></td></tr>
+    <tr><td>Fausses alertes (diapo 9)</td><td>Pas de vrai problème</td><td>—</td><td><span class="chip c-fp">Rien à faire</span></td></tr>
   </table>
-  <div class="callout warn" style="margin-top:20px">Aucune correction n'est appliquée dans la version analysée. Toute correction exige un nouvel APK et un <b>second scan</b>, présenté séparément de ce scan de référence.</div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>11 / 14</span></div>
+  <div class="callout warn" style="margin-top:20px">L'application analysée n'a <b>pas</b> été modifiée. Si une correction est faite, il faudra refaire l'APK et lancer une <b>nouvelle analyse MobSF</b> pour comparer avec celle-ci.</div>
+  <div class="footer"><span>Wasalni · Analyse de sécurité avec MobSF</span><span>10 / 11</span></div>
 </section>
 
-<!-- 12. Limites -->
-<section class="slide">
-  <div class="kicker">Esprit critique</div>
-  <h1>Limites de l'analyse statique</h1>
-  <div class="cols">
-    <ul>
-      <li><b>Pas d'exécution</b> : MobSF lit l'APK sans le lancer ; le trafic réseau et le stockage réels ne sont pas observés (il faudrait une analyse dynamique sur émulateur).</li>
-      <li><b>Code Dart peu couvert</b> : l'essentiel de la logique de Wasalni est en Dart compilé (<span class="mono">libapp.so</span>) ; MobSF analyse surtout le Java/Kotlin. Le code Dart a été relu à part.</li>
-    </ul>
-    <ul>
-      <li><b>Règles génériques</b> : beaucoup d'alertes visent des bibliothèques (Flutter, AndroidX), d'où 5 faux positifs sur 12 (et F9 en partie), vérifiés un par un.</li>
-      <li><b>Le score est une heuristique</b> : 74/100 ne remplace ni un test d'intrusion ni un audit des dépendances.</li>
-    </ul>
-  </div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>12 / 14</span></div>
-</section>
-
-<!-- 13. Conclusion -->
+<!-- 11. Limites et conclusion -->
 <section class="slide">
   <div class="kicker">Conclusion</div>
-  <h1>Surface d'attaque réduite, deux réglages à décider</h1>
+  <h1>Ce qu'il faut retenir</h1>
   <div class="cols">
     <div class="card">
-      <h2>Constat</h2>
+      <h2>Conclusion</h2>
       <ul class="small" style="font-size:18px">
-        <li>Score MobSF 74/100 (A), 0 traqueur, 0 secret, réseau en HTTPS uniquement</li>
-        <li>Pas de serveur ni de compte : très peu de données à protéger</li>
-        <li>Sur 12 résultats : <b>3 confirmés</b> (risque faible), 1 potentiel, 2 informatifs, 1 positif, 5 faux positifs ou non applicables</li>
+        <li>Score MobSF <b>74/100</b> (A, risque faible)</li>
+        <li>MobSF ne signale <b>aucune faille grave</b> dans notre propre code</li>
+        <li>2 réglages à décider : sauvegarde des données et version minimale d'Android</li>
+        <li>Wasalni a peu de données à protéger : pas de serveur, pas de compte</li>
       </ul>
     </div>
     <div class="card">
-      <h2>Prochaines étapes</h2>
+      <h2>Limites de l'analyse</h2>
       <ul class="small" style="font-size:18px">
-        <li>Valider ou non <span class="mono">allowBackup="false"</span></li>
-        <li>Décider du minSdk (compatibilité ou correctifs)</li>
-        <li>Si correction : nouvel APK, puis second scan MobSF comparé à la référence</li>
+        <li>Analyse <b>statique</b> : l'application n'a pas été lancée pendant le test</li>
+        <li>MobSF lit mal le code Dart (le langage de Flutter) : nous l'avons relu nous-mêmes</li>
+        <li>Le score est un indicateur, pas une garantie de sécurité</li>
       </ul>
     </div>
   </div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>13 / 14</span></div>
-</section>
-
-<!-- 14. Références -->
-<section class="slide">
-  <div class="kicker">Références</div>
-  <h1>Sources</h1>
-  <ul class="small" style="font-size:17px">
-    <li>MobSF, Mobile Security Framework : <span class="mono">github.com/MobSF/Mobile-Security-Framework-MobSF</span> · <span class="mono">mobsf.github.io/docs</span></li>
-    <li>OWASP MASVS / MASTG : <span class="mono">mas.owasp.org</span></li>
-    <li>CWE-330 (aléatoire insuffisant), CWE-532 (données sensibles dans les journaux) : <span class="mono">cwe.mitre.org</span></li>
-    <li>Android, sauvegarde automatique : <span class="mono">developer.android.com/identity/data/autobackup</span></li>
-    <li>Android, configuration de sécurité réseau : <span class="mono">developer.android.com/privacy-and-security/security-config</span></li>
-    <li>Flutter, obscurcissement du code : <span class="mono">docs.flutter.dev/deployment/obfuscate</span></li>
-    <li>APKiD : <span class="mono">github.com/rednaga/APKiD</span></li>
-  </ul>
-  <div class="card" style="margin-top:22px">
-    <p class="small"><b>Pièces jointes</b> (dossier <span class="mono">deliverables/</span>) : rapport MobSF original (JSON et PDF), fiche de score, captures d'écran, analyse technique détaillée (<span class="mono">Analyse_technique_MobSF.md</span>).</p>
-  </div>
-  <div class="footer"><span>Wasalni · Analyse de sécurité MobSF</span><span>14 / 14</span></div>
+  <p class="small muted" style="margin-top:22px">Références : MobSF (github.com/MobSF/Mobile-Security-Framework-MobSF) · OWASP MASVS (mas.owasp.org) · Documentation Android, sauvegarde (developer.android.com/identity/data/autobackup)</p>
+  <p class="small muted" style="margin-top:6px">Pièces jointes : rapport MobSF original (JSON et PDF), captures d'écran, analyse technique détaillée.</p>
+  <div class="footer"><span>Wasalni · Analyse de sécurité avec MobSF</span><span>11 / 11</span></div>
 </section>
 
 </body>
