@@ -1,0 +1,60 @@
+# CLAUDE.md — Wasalni
+
+Instructions for Claude Code (and humans) continuing this project. Read this first, then
+`docs/PROGRESS.md` (current state) and `docs/DECISIONS.md` (why things are the way they are).
+
+## What this is
+
+Wasalni: an Android public-transport journey planner for **Grand Tunis only** (Transtu buses,
+métro léger 1-6, TGM, SNCFT suburban lines A and E). University project (SUP'COM INDP2 A,
+2026-2027). Primary developer: Ahmed Aloulou. A teammate may take over temporarily.
+
+## How to work with the developer
+
+- The developer is a **beginner**. Work in small steps: explain what and why, give exact commands
+  and where to run them, describe expected output and what to do on error, then **wait for
+  confirmation** before the next important step. Teach concepts when they become relevant.
+- Explain important operations before running them; never run destructive commands without
+  explaining consequences and getting approval.
+- UI text is **French**. Code identifiers and code comments in English; docs in French.
+- Update `docs/PROGRESS.md` (and `docs/DECISIONS.md` for any new decision) and commit after each
+  working step.
+
+## Non-negotiable rules
+
+1. **Zero cost**: no paid APIs, hosting, keys or accounts. No backend server.
+2. The final APK must run on another phone **without** the developer's PC.
+3. **Honesty of data**: never invent routes, stops, schedules or fares. Never present estimated
+   durations, old timetables or assumptions as verified/current. Every line shows its route
+   provenance and its timing source/date/confidence. Never show "next departure at HH:MM".
+4. **No unsourced waiting-time/frequency value** may enter the routing without the developer's
+   explicit approval. All parameters live in **one documented configuration file** (sourced vs
+   assumption flagged), never hardcoded across the app. Approved values: `docs/DECISIONS.md` D8.
+5. Économique profile = fewest boardings as a rough heuristic only. Do not claim one ticket per
+   boarding; fares/ticketing are not implemented.
+6. Describe the router as **"frequency-based routing inspired by RAPTOR"**, not as a scheduled
+   timetable planner.
+7. RFR line D is excluded from routing (W5).
+
+## Architecture (planned)
+
+```
+PC (one-time):  data/raw/* ──► tool/build_network.dart ──► assets/network.json, assets/places.json
+Phone (APK):    UI (Flutter) ─► search (offline) / map picking ─► planner (on-device) ─► results + map
+```
+
+- Flutter + `flutter_map` (OSM tiles, internet required for the background only).
+- Offline search over places.json (normalisation + prefix/substring + edit distance).
+- Map picking of arbitrary points → nearby stops via spatial grid → straight-line walking estimate.
+- Frequency-based RAPTOR-style rounds; profiles Rapide / Économique / Confortable.
+
+## Environment
+
+- Windows 11, PowerShell. Project path `C:\wasalni` (must stay ASCII, no spaces — Android/Gradle
+  fails on non-ASCII paths).
+- Git 2.56.1. GitHub remote: `https://github.com/AloulouAhmed/Wasalni.git` (private).
+- Flutter / Android Studio: not installed yet (see PROGRESS).
+
+## Commands
+
+To be filled in once Flutter is installed (run, test, build APK, rebuild data).

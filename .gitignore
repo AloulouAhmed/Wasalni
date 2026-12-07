@@ -1,0 +1,33 @@
+# --- Secrets: NEVER commit these (APK signing key) ---
+*.jks
+*.keystore
+key.properties
+android/key.properties
+
+# --- Flutter / Dart build output ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# --- Android ---
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+*.iml
+.idea/
+
+# --- Large raw downloads (kept outside Git; see data/SOURCES.md for how to re-fetch) ---
+data/raw/large/
+
+# --- OS / editor clutter ---
+.DS_Store
+Thumbs.db
+*.log
