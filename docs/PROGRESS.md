@@ -47,6 +47,19 @@ Mettre à jour ce fichier à la fin de chaque séance de travail.
 - [x] Clé de signature créée (hors Git), APK de publication signé : `flutter build apk --release`
 - [x] APK installé et lancé sur le téléphone sans le PC
 
+## Reproductibilité et sécurité ✅ (2026-12-07)
+
+- [x] Audit du dépôt : tout le nécessaire est suivi par Git, aucun chemin absolu dans le code,
+      clé de signature correctement exclue, Git LFS inutile (≈ 3 Mo au total)
+- [x] Clone neuf dans un dossier temporaire : `pub get`, `analyze` (0 remarque), 21 tests,
+      régénération des données (sorties identiques), `flutter build apk --debug` : tout réussit
+- [x] Guide pas à pas pour un membre du groupe : `docs/SETUP_DEVELOPPEUR.md`
+- [x] Analyse statique MobSF v4.7.1 de l'APK 1.1.0 : score 74/100 (A), 12 résultats classés
+      (`docs/SECURITE_MOBSF.md`, `deliverables/`)
+- [x] Présentation PDF : `deliverables/Wasalni_MobSF_Analyse_Securite.pdf`
+- [ ] Décision du développeur : `android:allowBackup="false"` (proposé) et minSdk 24 ou 29 ;
+      si correction → nouvel APK + second scan MobSF, présenté séparément
+
 ## À faire / pistes
 
 - [ ] Essais complets par le développeur sur son téléphone (liste dans `docs/TESTS.md`)

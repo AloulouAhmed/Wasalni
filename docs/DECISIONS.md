@@ -142,3 +142,12 @@ calcul d'itinéraire ni des données ; aucune nouvelle dépendance.
 La mise en page « carte + cartes flottantes » est conçue pour un téléphone tenu verticalement ;
 en paysage, les deux cartes se chevauchaient. Comme la plupart des applications de transport,
 Wasalni est verrouillée en portrait (`lib/main.dart`).
+
+## D18 — Analyse de sécurité avec MobSF (2026-12-07)
+
+Outil : MobSF v4.7.1, image Docker officielle, lancée dans Ubuntu 24.04 (WSL 2). C'est gratuit,
+local, et aucun fichier n'est envoyé à un service en ligne. L'APK de publication 1.1.0 est
+analysé **sans modification** (SHA-256 vérifié par MobSF). Les rapports originaux sont
+versionnés dans `deliverables/`, car ils ne contiennent aucun secret (vérifié). Aucune correction
+n'est appliquée sans l'accord du développeur. Une correction donnera lieu à un **second scan**,
+présenté séparément du scan de référence. Détails : `docs/SECURITE_MOBSF.md`.

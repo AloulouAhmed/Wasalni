@@ -65,7 +65,8 @@ Phone (APK):    UI (Flutter) ─► search (offline) / map picking ─► planne
 
 ## Commands
 
-Details in `docs/BUILD.md`. In Git Bash first: `export PATH="$PATH:/c/dev/flutter/bin"`.
+New machine / new teammate: follow `docs/SETUP_DEVELOPPEUR.md` (paths and device id below are
+the primary developer's; adapt them). Details in `docs/BUILD.md`. In Git Bash first: `export PATH="$PATH:/c/dev/flutter/bin"`.
 
 - Check: `flutter analyze` · Tests: `flutter test` (must stay green)
 - Run on phone: `flutter run -d R58T319L43F --no-resident` (non-interactive)
@@ -82,3 +83,5 @@ Details in `docs/BUILD.md`. In Git Bash first: `export PATH="$PATH:/c/dev/flutte
 Version 1.1.0: UI redesign (map-first, design system in `lib/ui/style.dart` + `lib/ui/widgets/common.dart`,
 see `docs/DESIGN.md`), portrait only. Release APK verified on the Samsung A23.
 Code map and screens: `docs/ARCHITECTURE.md`. Remaining items: `docs/PROGRESS.md`.
+Reproducibility verified from a fresh clone (`docs/SETUP_DEVELOPPEUR.md`). MobSF static analysis
+of the 1.1.0 APK (74/100, no fix applied yet): `docs/SECURITE_MOBSF.md`, `deliverables/`.
